@@ -76,7 +76,8 @@ var splashtext = [
 "Do NOT press T in the Remix config",
 "Welcome to P- I mean Rain World",
 "Contains infinite genders!",
-"Not that Watcher, the other one"
+"Not that Watcher, the other one",
+"feed me commissions"
 ]
 
 if (document.getElementById("prefab-header") != null)
