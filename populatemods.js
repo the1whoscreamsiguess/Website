@@ -1,6 +1,22 @@
 var json = `{
 	"mods": [
     {
+      "name": "Off Colors",
+	  "icon": "./modicons/offcolors.png",
+	  "year": "2026",
+	  "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=3845459979",
+	  "github": "https://github.com/the1whoscreamsiguess/OffColors",
+      "desc": "Gives lizards a chance of having a few differently colored scales. Some of the variations are more extreme than others."
+    },
+	{
+      "name": "Riflemaster",
+	  "icon": "./modicons/riflemaster.png",
+	  "year": "2026",
+	  "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=3823144640",
+	  "github": "https://github.com/the1whoscreamsiguess/Riflemaster",
+      "desc": "Allows Spearmaster to use their needles as rifle ammo. I made this mod because the thought of turning everything into pincushions amused me."
+    },
+	{
       "name": "Coral Grapple",
 	  "icon": "./modicons/coralgrapple.png",
 	  "year": "2026",
