@@ -77,13 +77,16 @@ var splashtext = [
 "Welcome to P- I mean Rain World",
 "Contains infinite genders!",
 "Not that Watcher, the other one",
-"feed me commissions"
+"feed me commissions",
+"One hundred percent human slop!"
 ]
 
+var images = "./images"
+if (document.getElementById("evilmarker") != null) images = "./evilimages"
 if (document.getElementById("prefab-header") != null)
 {
 	let newElement = document.createElement('center')
-newElement.innerHTML = `<img src="./images/logo.png" alt="T1WS in pixelated block letters with a weirdly dithered green gradient">`
+newElement.innerHTML = `<img src=`+ images + `/logo.png alt="T1WS in pixelated block letters with a weirdly dithered gradient">`
 	document.getElementById("prefab-header").replaceWith(newElement);
 }
 
@@ -91,7 +94,7 @@ if (document.getElementById("prefab-marquee") != null)
 {
 	let newElement = document.createElement('div')
 newElement.innerHTML = `<div style="height: 40px;
-	border-image-source: url('./images/marqueething.png');   
+	border-image-source: url(` + images + `/marqueething.png);   
 	border-image-slice: 8 fill;	
 	border-image-width: 8px;
 	border-image-repeat: repeat;
@@ -130,7 +133,7 @@ if (document.getElementById("prefab-footerbuttons") != null)
 	
 		buttons.push("notepad.gif");
 	
-	buttons.push("web14.gif");
+	buttons.push("notrated.gif");
 	if (name == "credits.html"){
 	buttons.push("stillusingbuttons.gif");
 	} else {
@@ -152,7 +155,7 @@ if (document.getElementById("prefab-footerbuttons") != null)
 	buttons.push("transrights.png");
 	}
 	
-	if (name == "mods.html")
+	if (name == "mods.html" || name == "mods-sensitive.html")
 	{
 		buttons.push("dontclick.gif");
 	} else {
@@ -174,7 +177,7 @@ if (document.getElementById("prefab-footerbuttons") != null)
 		newElement.innerHTML += "<img src=\"./buttons/" + x + "\" alt=\"An 88x31 button\">";
 	}
 }
-	newElement.innerHTML += "<center><p style=\"font-size: 16px;\">© the1whoscreamsiguess 2026-2027</p></center>"
+	newElement.innerHTML += "<center><p style=\"font-size: 16px;\">© the1whoscreamsiguess 2026-2027<br>No generative AI was used to make any content on this webpage.</p></center>"
 	document.getElementById("prefab-footerbuttons").replaceWith(newElement);
 }
 

@@ -1,4 +1,4 @@
-var json = `{
+var rainworld = `{
 	"mods": [
     {
       "name": "Off Colors",
@@ -55,30 +55,54 @@ var json = `{
   ]
  }`
  
-var mods = JSON.parse(json);
+ var casualtiesunknown = `{
+	"mods": [
+    {
+      "name": "Schmuck Bait",
+	  "icon": "./modicons/sensitive/schmuckbait.png",
+	  "year": "2026",
+	  "link": "https://www.nexusmods.com/scavprototype/mods/1376",
+	  "github": "https://github.com/the1whoscreamsiguess/SchmuckBait",
+      "desc": "Adds a chance of certain liquid containers spawning with modified contents. The chance of this happening and which containers can have which liquids are fully configurable."
+    }
+  ]
+ }`
 
-var groups = [[], [], []]
 
-//sort them into 3 columns
-for (let i = 0; i < mods.mods.length; i++) {
-	groups[i % 3].push(mods.mods[i]);
+function Populate(mods, sectionName)
+{
+	//make sure the section exists
+	if (document.getElementById(sectionName) == null) { return; }
+	
+	var groups = [[], [], []]
+
+	//sort them into 3 columns
+	for (let i = 0; i < mods.mods.length; i++) {
+		groups[i % 3].push(mods.mods[i]);
+	}
+	
+	var loaded = ""
+	for (let i = 0; i < 3; i++)
+	{
+		loaded += `<inner-container style="min-width:33%">`
+		for (let j = 0; j < groups[i].length; j++)
+		{
+			loaded += `<div><center>
+			<span class="big-text">` + groups[i][j].name +  " (" + groups[i][j].year + `)</span><br>
+			<a href=` + groups[i][j].link + ` target="_blank"><img src=` + groups[i][j].icon + `></a><br>`
+			+ groups[i][j].desc;
+			console.log(groups[i][j].github);
+			if (groups[i][j].github != null)
+			{
+				loaded += ` <a href="` + groups[i][j].github + `" target="_blank"><img src="./images/github.png" alt="Github"></a>`
+			}
+			loaded += `</center></div>`
+		}
+		loaded += `</inner-container>`
+	}
+	document.getElementById(sectionName).innerHTML = loaded;
 }
 
-var loaded = ""
-for (let i = 0; i < 3; i++){
-	loaded += `<inner-container style="min-width:33%">`
-	for (let j = 0; j < groups[i].length; j++){
-		loaded += `<div><center>
-	<span class="big-text">` + groups[i][j].name +  " (" + groups[i][j].year + `)</span><br>
-	<a href=` + groups[i][j].link + ` target="_blank"><img src=` + groups[i][j].icon + `></a><br>`
-	+ groups[i][j].desc;
-	console.log(groups[i][j].github);
-	if (groups[i][j].github != null){
-		loaded += ` <a href="` + groups[i][j].github + `" target="_blank"><img src="./images/github.png" alt="Github"></a>`
-	}
-	loaded += `</center></div>`
-	}
-	loaded += `</inner-container>`
-}
+Populate(JSON.parse(rainworld), "rainworld")
 
-document.getElementById("modcontainer").innerHTML = loaded;
+Populate(JSON.parse(casualtiesunknown), "casualtiesunknown")
